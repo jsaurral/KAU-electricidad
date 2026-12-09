@@ -7,73 +7,187 @@
 
 <style>
 
+
+*{
+box-sizing:border-box;
+}
+
 body{
-font-family:Arial;
-background:#0f172a;
+font-family:Arial,sans-serif;
+background:
+linear-gradient(rgba(5,12,25,.88),rgba(5,12,25,.94)),
+url("ChatGPT Image 8 mar 2026, 07_07_15 p.m..jpg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
 color:white;
 text-align:center;
 margin:0;
+padding:25px 15px;
+min-height:100vh;
+}
+
+h1{
+color:#38bdf8;
+text-shadow:0 0 15px #0284c7;
+margin:15px 0 30px;
+}
+
+.logo{
+width:150px;
+max-width:45%;
+display:block;
+margin:0 auto 10px;
+filter:drop-shadow(0 0 12px #0284c7);
+}
+
+#registro,#quiz,#resultado,#revision,#panelProfesor{
+max-width:950px;
+margin:25px auto;
+padding:25px;
+background:rgba(15,23,42,.82);
+border:1px solid rgba(56,189,248,.45);
+border-radius:15px;
+box-shadow:0 0 20px rgba(2,132,199,.18);
+backdrop-filter:blur(8px);
 }
 
 #registro{
-margin-top:80px;
+margin-top:35px;
 }
 
-input{
-padding:10px;
-margin:5px;
-border-radius:6px;
-border:none;
+input:not([type="radio"]){
+padding:12px;
+margin:7px;
+border-radius:7px;
+border:1px solid #38bdf8;
+background:#0f172a;
+color:white;
+}
+
+input::placeholder{
+color:#94a3b8;
 }
 
 button{
-padding:10px 15px;
+padding:12px 18px;
 border:none;
-background:#22c55e;
+background:#16a34a;
 color:white;
-border-radius:6px;
+border-radius:7px;
 cursor:pointer;
-margin:5px;
+margin:8px;
+font-weight:bold;
+transition:.25s;
 }
 
-#quiz{
-max-width:900px;
-margin:auto;
-padding:20px;
+button:hover{
+transform:scale(1.04);
+box-shadow:0 0 15px #22c55e;
+}
+
+#timer{
+font-size:22px;
+font-weight:bold;
+color:#facc15;
+margin:20px;
 }
 
 .pregunta{
-background:#1e293b;
-padding:15px;
-margin:10px 0;
+background:rgba(30,41,59,.9);
+padding:18px;
+margin:15px 0;
 border-radius:10px;
 text-align:left;
+border-left:4px solid #38bdf8;
+}
+
+.pregunta p{
+font-weight:bold;
+color:#7dd3fc;
+}
+
+.pregunta label{
+display:inline-block;
+padding:5px 0;
+cursor:pointer;
+}
+
+#resultado{
+font-size:22px;
+font-weight:bold;
+}
+
+#estadoResultado{
+max-width:600px;
+margin:20px auto;
+padding:20px;
+background:rgba(15,23,42,.9);
+border:2px solid #38bdf8;
+border-radius:15px;
+}
+
+#estadoResultado img{
+width:100%;
+max-width:420px;
+height:auto;
+display:block;
+margin:15px auto;
+border-radius:12px;
+}
+
+.aprobado{
+color:#4ade80;
+text-shadow:0 0 12px #16a34a;
+}
+
+.desaprobado{
+color:#f87171;
+text-shadow:0 0 12px #dc2626;
+}
+
+#revision .pregunta{
+border-left:6px solid #ef4444;
+}
+
+table{
+margin:20px auto;
+border-collapse:collapse;
+width:100%;
+}
+
+td,th{
+border:1px solid #38bdf8;
+padding:10px;
+}
+
+th{
+background:#075985;
 }
 
 #panelProfesor{
 display:none;
-margin-top:30px;
+overflow-x:auto;
 }
 
-table{
-margin:auto;
-border-collapse:collapse;
+@media(max-width:600px){
+body{
+padding:12px 8px;
 }
 
-td,th{
-border:1px solid white;
-padding:8px;
+#registro,#quiz,#resultado,#revision,#panelProfesor{
+padding:15px;
 }
 
-#revision{
-max-width:900px;
-margin:auto;
-margin-top:20px;
+input:not([type="radio"]){
+width:90%;
 }
 
-#revision .pregunta{
-border-left:6px solid red;
+h1{
+font-size:24px;
 }
+}
+
 
 </style>
 
@@ -81,7 +195,10 @@ border-left:6px solid red;
 
 <body>
 
-<h1>⚡ Certificación Profesional Electricidad</h1>
+<img class="logo" src="ChatGPT Image 8 mar 2026, 11_13_21 p.m. - copia.png" alt="KAU Electricidad">
+
+<h1>⚡ Certificación Profesional de Electricidad</h1>
+<p>KAU Electricidad | Calidad, Compromiso y soluciones reales</p>
 
 <div id="registro">
 
@@ -96,14 +213,21 @@ border-left:6px solid red;
 
 <div id="timer"></div>
 <div id="quiz"></div>
+
 <div id="resultado"></div>
+
+<div id="estadoResultado"></div>
+
 <div id="revision"></div>
 
 <button id="btnWhatsapp" onclick="enviarWhatsapp()" style="display:none;">
 Enviar resultado por WhatsApp
+</button>
+
 <button id="btnVolver" onclick="volverPagina()" style="display:none;background:#3b82f6;">
 Volver a la página anterior
 </button>
+
 
 <div id="panelProfesor">
 
@@ -229,8 +353,8 @@ let examen=[]
 let alumno=""
 let tiempo=900
 let resultadoFinal=""
+let estadoFinal=""
 let examenFinalizado=false
-
 function iniciar(){
 
 let nombre=document.getElementById("nombre").value
@@ -358,17 +482,42 @@ revisionHTML+="</div>"
 
 })
 
+
 let porcentaje=(puntos/examen.length)*100
 
-resultadoFinal="Resultado: "+puntos+"/10 ("+porcentaje+"%)"
+let aprobado = puntos >= 6;
 
-document.getElementById("resultado").innerHTML=resultadoFinal
-document.getElementById("revision").innerHTML=revisionHTML
+estadoFinal = aprobado ? "APROBADO" : "DESAPROBADO";
 
-document.getElementById("btnWhatsapp").style.display="inline-block"
-document.getElementById("btnVolver").style.display="inline-block"
+resultadoFinal="Resultado: "+puntos+"/10 ("+porcentaje+"%)";
 
-guardarResultado(puntos)
+document.getElementById("resultado").innerHTML=resultadoFinal;
+
+document.getElementById("revision").innerHTML=revisionHTML;
+
+if(aprobado){
+
+document.getElementById("estadoResultado").innerHTML=`
+<h2 class="aprobado">¡FELICITACIONES! APROBADO</h2>
+<p>Has superado satisfactoriamente el examen de KAU Electricidad.</p>
+<img src="aprobado.png" alt="Examen aprobado">
+`;
+
+}else{
+
+document.getElementById("estadoResultado").innerHTML=`
+<h2 class="desaprobado">EXAMEN DESAPROBADO</h2>
+<p>No alcanzaste la calificación mínima de aprobación. ¡Seguí estudiando!</p>
+<img src="desaprobado.png" alt="Examen desaprobado">
+`;
+
+}
+
+document.getElementById("btnWhatsapp").style.display="inline-block";
+document.getElementById("btnVolver").style.display="inline-block";
+
+guardarResultado(puntos);
+
 
 }
 
@@ -411,15 +560,17 @@ document.getElementById("tablaResultados").innerHTML=html
 
 }
 
+
 function enviarWhatsapp(){
 
-let mensaje="Resultado examen electricidad:%0A"
-mensaje+="Alumno: "+alumno+"%0A"
-mensaje+=resultadoFinal
+let mensaje = "Resultado examen electricidad:\n";
+mensaje += "Alumno: " + alumno + "\n";
+mensaje += resultadoFinal + "\n";
+mensaje += "Estado: " + estadoFinal;
 
-let url="https://wa.me/5493804354981?text="+mensaje
+let url = "https://wa.me/5493804354981?text=" + encodeURIComponent(mensaje);
 
-window.open(url,"_blank")
+window.open(url,"_blank");
 
 }
 
