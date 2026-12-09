@@ -1,0 +1,1147 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPERACIÓN KAU - El despertar de la energía</title>
+
+<style>
+*{box-sizing:border-box}
+
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:
+ linear-gradient(rgba(5,12,25,.82),rgba(5,12,25,.90)),
+ url("ChatGPT Image 8 mar 2026, 07_07_15 p.m..jpg");
+ background-size:cover;
+ background-position:center;
+ background-attachment:fixed;
+ min-height:100vh;
+ text-align:center;
+}
+
+header{
+ padding:25px 12px 10px;
+}
+
+.logo{
+ color:#facc15;
+ font-size:34px;
+ font-weight:900;
+ letter-spacing:3px;
+ text-shadow:0 0 20px #eab308;
+}
+
+.subtitulo{
+ color:#7dd3fc;
+ letter-spacing:3px;
+ font-size:12px;
+}
+
+.contenedor{
+ max-width:850px;
+ margin:20px auto;
+ padding:20px;
+}
+
+.panel{
+ background:rgba(15,30,52,.94);
+ border:1px solid #2563eb;
+ border-radius:18px;
+ padding:25px;
+ box-shadow:0 0 25px rgba(14,165,233,.2);
+}
+
+h1,h2{color:#facc15}
+
+.ciudad{
+ display:flex;
+ justify-content:center;
+ align-items:end;
+ gap:8px;
+ height:120px;
+ margin:20px 0;
+}
+
+.edificio{
+ width:65px;
+ height:75px;
+ background:#172b46;
+ border:2px solid #385879;
+ border-radius:5px 5px 0 0;
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ align-content:center;
+ gap:7px;
+ padding:8px;
+}
+
+.edificio:nth-child(2){height:105px}
+.edificio:nth-child(3){height:85px}
+.edificio:nth-child(4){height:115px}
+
+.ventana{
+ width:12px;
+ height:13px;
+ background:#334155;
+ border-radius:2px;
+}
+
+.ventana.encendida{
+ background:#facc15;
+ box-shadow:0 0 12px #facc15;
+}
+
+.boton{
+ background:linear-gradient(135deg,#0284c7,#2563eb);
+ color:white;
+ border:1px solid #38bdf8;
+ padding:14px 20px;
+ margin:7px;
+ border-radius:10px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.boton:hover{
+ transform:scale(1.04);
+ box-shadow:0 0 15px #0ea5e9;
+}
+
+.boton:disabled{
+ opacity:.45;
+ cursor:not-allowed;
+ transform:none;
+}
+
+.opcion{
+ display:block;
+ width:100%;
+ padding:15px;
+ margin:10px 0;
+ background:#172b46;
+ border:1px solid #385879;
+ border-radius:10px;
+ color:white;
+ font-size:16px;
+ text-align:left;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.opcion:hover{
+ background:#164e75;
+ border-color:#38bdf8;
+}
+
+.opcion.correcta{
+ background:#14532d;
+ border-color:#4ade80;
+}
+
+.opcion.incorrecta{
+ background:#7f1d1d;
+ border-color:#f87171;
+}
+
+.barra{
+ height:13px;
+ background:#26364d;
+ border-radius:20px;
+ overflow:hidden;
+ margin:15px 0;
+}
+
+.progreso{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#0284c7,#facc15);
+ transition:.5s;
+}
+
+.datos{
+ display:flex;
+ justify-content:space-around;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:15px 0;
+}
+
+.dato{
+ background:#0b1930;
+ border:1px solid #334e70;
+ border-radius:10px;
+ padding:12px;
+ min-width:110px;
+}
+
+.dato strong{
+ display:block;
+ color:#facc15;
+ font-size:22px;
+ margin-top:5px;
+}
+
+#feedback{
+ margin:18px 0;
+ padding:15px;
+ border-radius:10px;
+ display:none;
+ line-height:1.5;
+}
+
+#feedback.bien{
+ display:block;
+ background:#14532d;
+ border:1px solid #4ade80;
+}
+
+#feedback.mal{
+ display:block;
+ background:#7f1d1d;
+ border:1px solid #f87171;
+}
+
+#juego{display:none}
+
+#final{display:none}
+
+#pista{
+ color:#facc15;
+ min-height:25px;
+}
+
+footer{
+ color:#64748b;
+ font-size:12px;
+ padding:20px;
+}
+
+.mision-numero{
+ color:#38bdf8;
+ letter-spacing:2px;
+ font-weight:bold;
+}
+
+@media(max-width:600px){
+ .contenedor{padding:10px}
+ .panel{padding:18px}
+ .logo{font-size:27px}
+ .opcion{font-size:15px}
+}
+
+
+/* DESAFIO DE ARMADO DE CIRCUITOS */
+
+#circuito{
+ display:none;
+}
+
+.tablero-circuito{
+ background:#071426;
+ border:2px solid #0ea5e9;
+ border-radius:15px;
+ padding:18px;
+ margin:20px 0;
+ box-shadow:0 0 20px rgba(14,165,233,.25);
+}
+
+.piezas{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+ margin:20px 0;
+}
+
+.pieza{
+ background:#172b46;
+ border:1px solid #38bdf8;
+ color:white;
+ border-radius:10px;
+ padding:15px 8px;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:14px;
+}
+
+.pieza:hover{
+ background:#075985;
+}
+
+.pieza:disabled{
+ opacity:.35;
+ cursor:not-allowed;
+}
+
+.conexion{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+}
+
+.componente{
+ min-width:110px;
+ padding:13px 8px;
+ background:#172b46;
+ border:2px dashed #64748b;
+ border-radius:9px;
+ color:#94a3b8;
+ font-size:13px;
+}
+
+.componente.completo{
+ background:#14532d;
+ border:2px solid #4ade80;
+ color:white;
+}
+
+.flecha{
+ color:#facc15;
+ font-size:22px;
+}
+
+#feedbackCircuito{
+ padding:15px;
+ margin:15px 0;
+ border-radius:10px;
+ display:none;
+}
+
+#imagenVictoria{
+ width:100%;
+ max-width:500px;
+ border-radius:15px;
+ margin:20px auto;
+ display:none;
+ border:2px solid #facc15;
+ box-shadow:0 0 25px #eab308;
+}
+
+
+/* EXPERIENCIA INTERACTIVA KAU */
+.ciudad-hud{background:#08172b;border:1px solid #2563eb;border-radius:14px;padding:14px;margin:18px 0;text-align:left}
+.ciudad-hud-titulo{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#bae6fd;font-weight:bold;letter-spacing:.5px}
+.ciudad-hud-titulo strong{color:#facc15;font-size:16px}
+.ciudad-barra{height:11px;margin:10px 0}
+.ventanas-mini{display:flex;gap:7px;justify-content:space-between}
+.ventanas-mini i{display:block;height:10px;flex:1;border-radius:3px;background:#26364d;transition:.35s}
+.ventanas-mini i.encendida{background:#facc15;box-shadow:0 0 12px #facc15;transform:scaleY(1.25)}
+.dato.racha-activa{border-color:#f97316;box-shadow:0 0 14px #f9731666}
+.opcion{position:relative;overflow:hidden}
+.opcion:active,.pieza:active{transform:scale(.985)}
+.opcion.correcta{animation:acierto .45s ease}
+.opcion.incorrecta{animation:error .35s ease}
+@keyframes acierto{0%{transform:scale(1)}50%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes error{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#feedback{animation:aparecer .3s ease}
+@keyframes aparecer{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.chispa{position:fixed;z-index:99;pointer-events:none;font-size:20px;animation:volar 850ms ease-out forwards}
+@keyframes volar{to{transform:translate(var(--dx),-90px) rotate(180deg);opacity:0}}
+.mision-numero{display:inline-block;padding:7px 12px;border:1px solid #0ea5e9;border-radius:30px;background:#082f49}
+.pieza{transition:.2s;min-height:58px}
+.pieza:hover{transform:translateY(-3px);box-shadow:0 0 15px #0ea5e988}
+.componente.completo{box-shadow:0 0 14px #22c55e66;animation:acierto .4s ease}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+@media(max-width:500px){
+ .piezas{
+  grid-template-columns:1fr 1fr;
+ }
+ .componente{
+  min-width:90px;
+ }
+}
+
+
+
+/* TABLERO DE CABLEADO INTERACTIVO */
+.tablero-circuito{position:relative;overflow:hidden;min-height:370px;padding:18px 14px 24px;background:radial-gradient(circle at 50% 40%,#102b49,#061326 75%)}
+#circuitoInfo{color:#bae6fd;font-weight:bold;margin:8px 0 14px}
+#zonaCableado{position:relative;min-height:300px;isolation:isolate}
+#capaCables{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none}
+#componentesTablero{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:center;min-height:300px}
+.componente-electrico{background:linear-gradient(145deg,#173554,#0b1b31);border:1px solid #3b82a8;border-radius:13px;padding:13px 8px;min-width:0;box-shadow:0 7px 18px #0006;position:relative}
+.componente-electrico h4{margin:0 0 12px;color:#facc15;font-size:13px;min-height:30px}
+.bornes{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+.borne{border:2px solid #cbd5e1;background:#111827;color:#fff;border-radius:50%;width:38px;height:38px;padding:0;font-size:11px;font-weight:bold;cursor:pointer;position:relative;z-index:4;box-shadow:inset 0 0 0 3px #334155,0 0 8px #0008}
+.borne.seleccionado{border-color:#facc15;background:#854d0e;box-shadow:0 0 16px #facc15;transform:scale(1.12)}
+.borne.conectado{border-color:#4ade80;box-shadow:0 0 12px #22c55e}
+.borne:focus-visible{outline:3px solid #38bdf8}
+.cable-linea{stroke:#facc15;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 4px #facc15)}
+.cable-linea.cable-retorno{stroke:#60a5fa;filter:drop-shadow(0 0 4px #60a5fa)}
+.cable-linea.cable-control{stroke:#fb923c;filter:drop-shadow(0 0 4px #fb923c)}
+#leyendaCables{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:#cbd5e1;font-size:12px;margin-top:10px}
+#leyendaCables span{display:flex;align-items:center;gap:5px}
+.punto-color{width:18px;height:5px;border-radius:5px;display:inline-block;background:#facc15}
+.punto-color.azul{background:#60a5fa}.punto-color.naranja{background:#fb923c}
+#instruccionCable{background:#082f49;border:1px solid #0ea5e9;border-radius:10px;padding:12px;color:#e0f2fe;margin:12px 0}
+#listaConexiones{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.etiqueta-conexion{font-size:11px;padding:6px 8px;border-radius:20px;background:#172b46;border:1px solid #475569;color:#cbd5e1}
+.etiqueta-conexion.hecha{background:#14532d;border-color:#4ade80;color:#dcfce7}
+@media(max-width:600px){#componentesTablero{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tablero-circuito{padding:12px 8px}.componente-electrico{padding:10px 5px}.borne{width:34px;height:34px}#zonaCableado{min-height:390px}}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⚡ KAU ELECTRICIDAD</div>
+ <div class="subtitulo">OPERACIÓN KAU · EL DESPERTAR DE LA ENERGÍA</div>
+</header>
+
+<div class="contenedor">
+
+<!-- PORTADA -->
+
+<section id="inicio" class="panel">
+
+ <h1>LA CIUDAD SE QUEDÓ A OSCURAS</h1>
+
+ <div class="ciudad" id="ciudad">
+  <div class="edificio">
+   <div class="ventana"></div><div class="ventana"></div>
+   <div class="ventana"></div><div class="ventana"></div>
+  </div>
+  <div class="edificio">
+   <div class="ventana"></div><div class="ventana"></div>
+   <div class="ventana"></div><div class="ventana"></div>
+   <div class="ventana"></div><div class="ventana"></div>
+  </div>
+  <div class="edificio">
+   <div class="ventana"></div><div class="ventana"></div>
+   <div class="ventana"></div><div class="ventana"></div>
+  </div>
+  <div class="edificio">
+   <div class="ventana"></div><div class="ventana"></div>
+   <div class="ventana"></div><div class="ventana"></div>
+   <div class="ventana"></div><div class="ventana"></div>
+  </div>
+ </div>
+
+ <p>
+  Una falla desconocida dejó sin energía a toda la ciudad.
+  Los sistemas de emergencia están agotándose.
+ </p>
+
+ <p>
+  Solo un técnico de KAU puede resolver las averías y
+  restablecer el suministro.
+ </p>
+
+ <h2>¿ACEPTÁS LA MISIÓN?</h2>
+
+ <input id="nombreJugador" placeholder="Ingresá tu nombre"
+ style="padding:13px;border-radius:8px;border:1px solid #38bdf8;background:#0b1930;color:white;width:90%;max-width:300px">
+
+ <br><br>
+
+ <button class="boton" onclick="comenzar()">
+ ⚡ INICIAR OPERACIÓN
+ </button>
+
+ <p style="font-size:12px;color:#94a3b8">
+  10 desafíos aleatorios de 30 · 3 vidas · Circuito final interactivo
+ </p>
+
+</section>
+
+<!-- JUEGO -->
+
+<section id="juego" class="panel">
+
+ <div class="mision-numero" id="numeroMision"></div>
+
+ <h2 id="tituloMision"></h2>
+
+ <p id="historia"></p>
+
+ <div class="datos">
+  <div class="dato">⚡ ENERGÍA<strong id="puntos">0</strong></div>
+  <div class="dato">❤️ VIDAS<strong id="vidas">❤️❤️❤️</strong></div>
+  <div class="dato">🧭 MISIÓN<strong id="contador">0/10</strong></div>
+  <div class="dato">🔥 RACHA<strong id="racha">0</strong></div>
+ </div>
+ <div class="ciudad-hud">
+  <div class="ciudad-hud-titulo"><span>🔌 ENERGÍA RESTAURADA EN LA CIUDAD</span><strong id="porcentajeCiudad">0%</strong></div>
+  <div class="barra ciudad-barra"><div class="progreso" id="energiaCiudad"></div></div>
+  <div class="ventanas-mini" id="ventanasMini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+
+ <div class="barra">
+  <div class="progreso" id="progreso"></div>
+ </div>
+
+ <h3 id="pregunta"></h3>
+
+ <div id="opciones"></div>
+
+ <div id="feedback"></div>
+
+ <div id="pista"></div>
+
+ <button class="boton" id="btnPista" onclick="mostrarPista()">
+ 💡 NECESITO UNA PISTA
+ </button>
+
+ <button class="boton" id="btnContinuar" onclick="continuar()" style="display:none">
+ CONTINUAR ➜
+ </button>
+
+</section>
+
+
+<!-- DESAFIO DE ARMADO DE CIRCUITO -->
+
+<section id="circuito" class="panel">
+
+ <div class="mision-numero">MISIÓN ESPECIAL · ELECTRICISTA KAU</div>
+
+ <h1>⚡ RECONSTRUIR EL CIRCUITO</h1>
+
+ <p>
+ La ciudad recuperó parte de su energía, pero el sistema
+ de iluminación sigue desconectado.
+ </p>
+
+ <h2>Tu desafío:</h2>
+ <p>El tablero elegirá al azar un esquema de iluminación. Arrastrá un cable entre dos bornes (o tocá un borne y luego el otro) para completar las conexiones.</p>
+ <div class="datos">
+  <div class="dato">ENERGÍA<strong id="puntosCircuito">0</strong></div>
+  <div class="dato">VIDAS<strong id="vidasCircuito">❤️❤️❤️</strong></div>
+  <div class="dato">CONEXIONES<strong id="contadorConexiones">0/0</strong></div>
+ </div>
+ <div id="circuitoInfo" class="mision-numero">ESQUEMA ALEATORIO</div>
+ <div id="instruccionCable">🔌 Seleccioná un borne de origen y después el borne de destino. También podés arrastrar de uno al otro.</div>
+ <div class="tablero-circuito">
+  <h3>TABLERO DE CONEXIONES · 12 V (SIMULACIÓN)</h3>
+  <div id="zonaCableado">
+   <svg id="capaCables" aria-hidden="true"></svg>
+   <div id="componentesTablero"></div>
+  </div>
+  <div id="leyendaCables"><span><i class="punto-color"></i> Alimentación</span><span><i class="punto-color azul"></i> Retorno</span><span><i class="punto-color naranja"></i> Mando</span></div>
+  <div id="listaConexiones"></div>
+ </div>
+ <div id="feedbackCircuito"></div>
+ <button class="boton" id="btnDeshacerCable" onclick="deshacerCable()" style="display:none">↶ DESHACER ÚLTIMO CABLE</button>
+ <button class="boton" id="btnEnergizar" onclick="energizarCircuito()" style="display:none">⚡ PROBAR CIRCUITO</button>
+ <p style="font-size:12px;color:#94a3b8">Simulación didáctica de muy baja tensión (12 V). No representa un plano para ejecutar instalaciones reales ni debe conectarse a la red eléctrica.</p>
+</section>
+
+
+<!-- FINAL -->
+
+<section id="final" class="panel">
+
+ <h1 id="tituloFinal"></h1>
+
+ <div style="font-size:65px" id="iconoFinal">🏆</div>
+
+<img id="imagenVictoria"
+src="victoria-kau.png"
+alt="La ciudad recuperó su energía">
+
+ <h2 id="nombreFinal"></h2>
+
+ <p id="mensajeFinal"></p>
+
+ <div class="datos">
+  <div class="dato">PUNTOS<strong id="puntosFinal"></strong></div>
+  <div class="dato">ACIERTOS<strong id="aciertosFinal"></strong></div>
+  <div class="dato">RESULTADO<strong id="porcentajeFinal"></strong></div>
+ </div>
+
+ <h2>LA CIUDAD TE LO AGRADECE</h2>
+
+ <div class="ciudad">
+  <div class="edificio">
+   <div class="ventana encendida"></div><div class="ventana encendida"></div>
+   <div class="ventana encendida"></div><div class="ventana encendida"></div>
+  </div>
+  <div class="edificio">
+   <div class="ventana encendida"></div><div class="ventana encendida"></div>
+   <div class="ventana encendida"></div><div class="ventana encendida"></div>
+   <div class="ventana encendida"></div><div class="ventana encendida"></div>
+  </div>
+  <div class="edificio">
+   <div class="ventana encendida"></div><div class="ventana encendida"></div>
+   <div class="ventana encendida"></div><div class="ventana encendida"></div>
+  </div>
+  <div class="edificio">
+   <div class="ventana encendida"></div><div class="ventana encendida"></div>
+   <div class="ventana encendida"></div><div class="ventana encendida"></div>
+   <div class="ventana encendida"></div><div class="ventana encendida"></div>
+  </div>
+ </div>
+
+ <h2 id="rango"></h2>
+
+ <button class="boton" onclick="location.reload()">
+ 🔄 VOLVER A JUGAR
+ </button>
+
+</section>
+
+</div>
+
+<footer>
+ KAU ELECTRICIDAD · CALIDAD, COMPROMISO Y SOLUCIONES REALES
+ <br><br>
+ Juego educativo. No realizar pruebas ni conexiones sobre instalaciones eléctricas reales.
+</footer>
+
+<script>
+const misiones=[
+
+{
+titulo:"EL INSTRUMENTO DE MEDICIÓN",
+historia:"El centro de control está sin iluminación. Necesitamos identificar qué magnitud eléctrica se mide para comprobar la tensión de alimentación.",
+pregunta:"¿Qué instrumento utilizarías para medir la tensión?",
+opciones:["Amperímetro","Voltímetro","Megóhmetro","Termómetro"],
+correcta:1,
+pista:"Pensá en el instrumento que mide voltios.",
+explicacion:"¡Correcto! El voltímetro mide la diferencia de potencial eléctrico y se conecta en paralelo al circuito."
+},
+
+{
+titulo:"LA PROTECCIÓN DE LA CIUDAD",
+historia:"Una instalación presenta una corriente diferencial, que puede deberse a una fuga de corriente hacia tierra. Hay que identificar qué protección detecta esa diferencia.",
+pregunta:"¿Qué dispositivo detecta una corriente diferencial o residual en un circuito?",
+opciones:["Interruptor diferencial","Contactor","Fusible","Interruptor simple"],
+correcta:0,
+pista:"Su función es detectar corrientes residuales.",
+explicacion:"El interruptor diferencial compara la corriente que circula por los conductores activos y detecta una diferencia residual. Esa diferencia puede deberse, por ejemplo, a una fuga a tierra. No reemplaza la puesta a tierra ni la protección contra sobrecorrientes."
+},
+
+{
+titulo:"EL MISTERIO DE LOS CONDUCTORES",
+historia:"Un tablero necesita identificar correctamente el conductor de protección.",
+pregunta:"¿Qué combinación de colores identifica al conductor de protección PE?",
+opciones:["Azul","Marrón","Verde y amarillo","Negro"],
+correcta:2,
+pista:"Es una combinación de dos colores.",
+explicacion:"El conductor de protección se identifica con verde y amarillo. Su función es de seguridad, no de conducción normal de corriente."
+},
+
+{
+titulo:"LA LEY FUNDAMENTAL",
+historia:"El sistema de cálculo de la central está bloqueado. Necesitamos recuperar la relación entre tensión, corriente y resistencia.",
+pregunta:"¿Cuál es la expresión correcta de la Ley de Ohm?",
+opciones:["V = I × R","V = I + R","R = V × I","I = V × R"],
+correcta:0,
+pista:"La tensión resulta de multiplicar corriente por resistencia.",
+explicacion:"La Ley de Ohm establece V = I × R. La tensión es igual a la corriente multiplicada por la resistencia."
+},
+
+{
+titulo:"SOBRECARGA EN EL SECTOR NORTE",
+historia:"Un circuito está sometido a una sobrecarga. La protección debe interrumpir la corriente antes de que el cableado sufra daños.",
+pregunta:"¿Qué protección está diseñada para actuar ante sobrecargas y cortocircuitos?",
+opciones:["Interruptor termomagnético","Voltímetro","Lámpara piloto","Conmutador"],
+correcta:0,
+pista:"También se la conoce como interruptor automático o térmica.",
+explicacion:"El interruptor termomagnético protege frente a sobrecargas mediante su mecanismo térmico y frente a cortocircuitos mediante su mecanismo magnético."
+},
+
+{
+titulo:"EL SECRETO DE LA POTENCIA",
+historia:"La central necesita calcular la potencia eléctrica de un equipo. Tenés tensión y corriente disponibles.",
+pregunta:"En un circuito de corriente continua, ¿cómo calculás la potencia eléctrica?",
+opciones:["P = V × I","P = V + I","P = R × I","P = V / R"],
+correcta:0,
+pista:"Multiplicá la tensión por la corriente.",
+explicacion:"En corriente continua, la potencia eléctrica se calcula como P = V × I y se expresa en watts."
+},
+
+{
+titulo:"EL CABLEADO CRÍTICO",
+historia:"Un circuito alimenta una carga cuya corriente supera la admisible para el conductor instalado. ¿Qué puede suceder?",
+pregunta:"¿Cuál es una consecuencia posible?",
+opciones:["El cable se enfría","Puede producirse sobrecalentamiento","Aumenta automáticamente la tensión","Desaparece la resistencia"],
+correcta:1,
+pista:"Pensá en el calor generado por una corriente excesiva para ese conductor.",
+explicacion:"Si la corriente supera la capacidad admisible del conductor para las condiciones reales de instalación, puede producirse sobrecalentamiento, deterioro del aislamiento y riesgo de incendio. La sección debe calcularse según la corriente, el método de instalación, la temperatura, el agrupamiento y la caída de tensión."
+},
+
+{
+titulo:"EL DESAFÍO FINAL",
+historia:"La central principal volvió a funcionar, pero el sistema de puesta a tierra necesita una última verificación. Debés elegir el instrumento apropiado.",
+pregunta:"¿Qué instrumento se utiliza para medir la resistencia de aislamiento de una instalación?",
+opciones:["Pinza amperimétrica","Voltímetro","Megóhmetro","Buscapolo"],
+correcta:2,
+pista:"También se lo conoce como medidor de aislamiento.",
+explicacion:"El megóhmetro aplica una tensión de prueba controlada para medir la resistencia de aislamiento. Estas pruebas deben realizarse por personal capacitado y con el circuito debidamente aislado."
+}
+,
+{
+titulo:"EL CAMINO DE LA CORRIENTE",
+historia:"Debés reconocer qué magnitud representa el movimiento ordenado de cargas eléctricas.",
+pregunta:"¿Qué magnitud eléctrica se mide en amperios (A)?",
+opciones:["Tensión","Corriente eléctrica","Resistencia","Potencia"],correcta:1,
+pista:"Su unidad es el amperio.",
+explicacion:"La corriente eléctrica se mide en amperios y representa el flujo de carga eléctrica por un conductor."
+},
+{
+titulo:"LA RESISTENCIA OCULTA",
+historia:"Un componente limita el paso de corriente en un circuito. Hay que identificar la magnitud asociada.",
+pregunta:"¿En qué unidad se mide la resistencia eléctrica?",
+opciones:["Voltio","Watt","Ohmio","Amperio"],correcta:2,
+pista:"Su símbolo es la letra griega omega (Ω).",
+explicacion:"La resistencia eléctrica se mide en ohmios (Ω) y expresa la oposición al paso de corriente."
+},
+{
+titulo:"POTENCIA EN LA CENTRAL",
+historia:"El equipo técnico necesita calcular la potencia eléctrica de una carga monofásica resistiva.",
+pregunta:"En un circuito resistivo simple, ¿cómo se calcula la potencia eléctrica?",
+opciones:["P = V × I","P = V + I","P = R ÷ I","P = V − R"],correcta:0,
+pista:"Multiplicá la tensión por la corriente.",
+explicacion:"En una carga puramente resistiva, tensión y corriente están en fase y la potencia activa se calcula como P = V × I. En cargas de corriente alterna no puramente resistivas debe considerarse el factor de potencia: P = V × I × cos φ en un sistema monofásico sinusoidal."
+},
+{
+titulo:"EL NEUTRO DEL TABLERO",
+historia:"Estás identificando conductores antes de intervenir un tablero eléctrico.",
+pregunta:"¿Qué color identifica al conductor neutro en la identificación normalizada habitual en Argentina?",
+opciones:["Verde y amarillo","Celeste o azul claro","Marrón","Rojo"],correcta:1,
+pista:"No es el conductor de protección; suele identificarse con azul claro.",
+explicacion:"En la identificación habitual de instalaciones según normas IRAM/AEA, el neutro se identifica con celeste. Siempre verificá la instalación y la normativa vigente: nunca confíes únicamente en el color ni uses el color como prueba de ausencia de tensión."
+},
+{
+titulo:"ANTES DE TOCAR",
+historia:"Una luminaria dejó de funcionar. El área debe quedar segura antes de revisar conexiones.",
+pregunta:"¿Cuál es la primera medida antes de trabajar sobre un circuito?",
+opciones:["Cambiar la lámpara con tensión","Cortar la alimentación y verificar ausencia de tensión","Tocar los conductores con guantes comunes","Puentea la protección"],correcta:1,
+pista:"Primero se debe aislar la fuente y comprobar que no haya tensión.",
+explicacion:"Se debe seccionar la alimentación, impedir la reconexión (bloqueo y señalización cuando corresponda) y verificar la ausencia de tensión con un comprobador adecuado. Es buena práctica comprobar el instrumento antes y después de la medición."
+},
+{
+titulo:"EL INTERRUPTOR TERMOMAGNÉTICO",
+historia:"Una línea necesita protección frente a sobrecorrientes.",
+pregunta:"¿Qué situaciones protege principalmente un interruptor termomagnético?",
+opciones:["Sobrecargas y cortocircuitos","Fugas pequeñas a tierra","Baja iluminación","Sobretensiones atmosféricas"],correcta:0,
+pista:"Combina disparo térmico y magnético.",
+explicacion:"El disparo térmico actúa ante sobrecargas y el magnético ante corrientes muy elevadas, como las de cortocircuito."
+},
+{
+titulo:"CORTOCIRCUITO EN EL SECTOR",
+historia:"Dos puntos de distinto potencial entran en contacto directo y la corriente aumenta bruscamente.",
+pregunta:"¿Qué describe mejor un cortocircuito?",
+opciones:["Una corriente muy pequeña","Una conexión de muy baja impedancia entre puntos de distinto potencial","Una lámpara apagada","Una caída normal de tensión"],correcta:1,
+pista:"La corriente encuentra un camino de resistencia o impedancia muy baja.",
+explicacion:"Un cortocircuito produce una corriente elevada y debe ser despejado por una protección adecuada."
+},
+{
+titulo:"LA LEY DE OHM",
+historia:"Necesitás calcular la corriente de una carga con tensión y resistencia conocidas.",
+pregunta:"Según la ley de Ohm, ¿cómo se calcula la corriente?",
+opciones:["I = V ÷ R","I = V × R","I = R ÷ V","I = V + R"],correcta:0,
+pista:"La corriente es tensión dividida por resistencia.",
+explicacion:"La ley de Ohm establece I = V/R, siempre que el modelo del componente permita aplicar esta relación."
+},
+{
+titulo:"MEDICIÓN DE CORRIENTE",
+historia:"Debés medir el consumo de un circuito sin abrir el conductor.",
+pregunta:"¿Qué instrumento permite medir corriente rodeando un solo conductor?",
+opciones:["Megóhmetro","Pinza amperométrica","Voltímetro analógico en paralelo","Telurímetro"],correcta:1,
+pista:"Tiene una mordaza que abraza el conductor.",
+explicacion:"La pinza amperométrica mide corriente a partir del campo magnético. Abrazá un solo conductor; verificá que el instrumento admita el tipo de corriente (CA o CC) que necesitás medir."
+},
+{
+titulo:"CONEXIÓN DEL VOLTÍMETRO",
+historia:"Vas a medir la tensión en los bornes de una lámpara.",
+pregunta:"¿Cómo se conecta un voltímetro para medir tensión?",
+opciones:["En serie con la carga","En paralelo con los puntos a medir","A tierra siempre","En cortocircuito"],correcta:1,
+pista:"Debe medir la diferencia de potencial entre dos puntos.",
+explicacion:"El voltímetro se conecta en paralelo entre los puntos cuya diferencia de potencial se desea medir."
+},
+{
+titulo:"CONEXIÓN DEL AMPERÍMETRO",
+historia:"El técnico necesita medir la corriente que atraviesa una carga usando un amperímetro convencional.",
+pregunta:"¿Cómo se conecta un amperímetro convencional?",
+opciones:["En paralelo","En serie con el circuito","Entre fase y tierra","Sin conexión"],correcta:1,
+pista:"La corriente que se mide debe atravesar el instrumento.",
+explicacion:"Un amperímetro convencional se intercala en serie. Conectar un amperímetro directamente en paralelo puede provocar un cortocircuito."
+},
+{
+titulo:"EL CONTACTOR",
+historia:"Un motor debe ser comandado desde un circuito de control.",
+pregunta:"¿Cuál es la función principal de un contactor?",
+opciones:["Medir resistencia de tierra","Conmutar eléctricamente una carga mediante una bobina de mando","Proteger exclusivamente contra fugas","Reducir la frecuencia"],correcta:1,
+pista:"Es un dispositivo de maniobra electromagnético.",
+explicacion:"El contactor permite conectar y desconectar cargas de potencia mediante una bobina de control. La protección debe coordinarse por separado."
+},
+{
+titulo:"PROTECCIÓN DEL MOTOR",
+historia:"Un motor requiere protección ajustada a sus características nominales.",
+pregunta:"¿Qué dispositivo se utiliza habitualmente para proteger un motor frente a sobrecargas?",
+opciones:["Relé térmico o guardamotor correctamente seleccionado","Interruptor de luz","Tomacorriente","Transformador de timbre"],correcta:0,
+pista:"Debe detectar una sobrecarga sostenida del motor.",
+explicacion:"Un relé térmico o guardamotor adecuado protege frente a sobrecargas; la protección contra cortocircuitos también debe estar contemplada."
+},
+{
+titulo:"TENSIÓN Y FRECUENCIA",
+historia:"Vas a conectar un equipo y necesitás verificar que sea compatible con la red.",
+pregunta:"¿Qué indica la frecuencia de una alimentación de corriente alterna?",
+opciones:["La cantidad de ciclos por segundo","La resistencia del cable","La potencia consumida","La sección del conductor"],correcta:0,
+pista:"Se mide en hertz (Hz).",
+explicacion:"La frecuencia indica cuántos ciclos por segundo tiene la señal de corriente alterna y se mide en hertz."
+},
+{
+titulo:"CAÍDA DE TENSIÓN",
+historia:"Una carga está lejos del tablero y recibe una tensión menor que la disponible en el origen.",
+pregunta:"¿Qué factores influyen en la caída de tensión de un conductor?",
+opciones:["Longitud, sección, material y corriente","Solo el color del aislamiento","Únicamente la marca del interruptor","La altura del tablero"],correcta:0,
+pista:"Pensá en la resistencia del cable y la corriente que circula.",
+explicacion:"La caída depende, entre otros factores, de la longitud, sección, material, temperatura y corriente. Debe verificarse según la reglamentación aplicable."
+},
+{
+titulo:"SECCIÓN DEL CONDUCTOR",
+historia:"Se debe seleccionar un cable para alimentar una carga sin exceder sus condiciones admisibles.",
+pregunta:"¿Qué criterio es fundamental al elegir la sección de un conductor?",
+opciones:["Que combine con la pared","Capacidad de conducción, caída de tensión y condiciones de instalación","Que sea siempre el más fino","Que tenga el color más oscuro"],correcta:1,
+pista:"Debe soportar la corriente en las condiciones reales de instalación.",
+explicacion:"La sección se determina considerando corriente admisible, método de instalación, temperatura, agrupamiento, caída de tensión, solicitaciones de cortocircuito y coordinación con la protección, según la reglamentación aplicable."
+},
+{
+titulo:"PUESTA A TIERRA",
+historia:"La instalación necesita un sistema de protección que facilite la actuación de las protecciones ante una falla.",
+pregunta:"¿Cuál es el objetivo principal de la puesta a tierra de protección?",
+opciones:["Aumentar el consumo","Conectar masas al sistema de protección para limitar tensiones de contacto y favorecer la desconexión","Reemplazar el neutro","Evitar usar interruptores"],correcta:1,
+pista:"Se relaciona con la seguridad de las personas ante fallas de aislamiento.",
+explicacion:"La puesta a tierra de protección conecta las masas al sistema de protección. Debe coordinarse con el esquema de conexión a tierra, el interruptor diferencial y las demás protecciones; por sí sola no garantiza la desconexión ni elimina todo riesgo de contacto."
+},
+{
+titulo:"EL DIFERENCIAL NO REEMPLAZA TODO",
+historia:"Un compañero propone instalar únicamente un diferencial para proteger toda la instalación.",
+pregunta:"¿El interruptor diferencial reemplaza al termomagnético?",
+opciones:["Sí, siempre","No; cumplen funciones distintas y normalmente se complementan","Solo en circuitos de iluminación","Depende del color del cable"],correcta:1,
+pista:"Uno detecta corriente residual; el otro protege ante sobrecorrientes.",
+explicacion:"El diferencial protege frente a corrientes residuales; el termomagnético protege ante sobrecargas y cortocircuitos. Son funciones distintas."
+},
+{
+titulo:"AISLAMIENTO ELÉCTRICO",
+historia:"Antes de poner en servicio una instalación, se debe comprobar el estado del aislamiento.",
+pregunta:"¿Qué se debe hacer antes de medir aislamiento con un megóhmetro?",
+opciones:["Dejar el circuito energizado","Desenergizar, aislar equipos sensibles y seguir el procedimiento seguro de prueba","Unir fase y neutro","Medir con las manos"],correcta:1,
+pista:"La prueba se realiza sobre un circuito aislado de la alimentación.",
+explicacion:"La medición se realiza con el circuito desenergizado y aislado de la alimentación. Se deben desconectar o proteger equipos electrónicos y otros elementos sensibles, elegir la tensión de prueba adecuada y, al terminar, descargar el circuito según el procedimiento del instrumento."
+},
+{
+titulo:"ENERGÍA ELÉCTRICA",
+historia:"El sistema registra el consumo de energía de un usuario durante un período.",
+pregunta:"¿En qué unidad se factura habitualmente la energía eléctrica?",
+opciones:["Kilowatt-hora (kWh)","Amperio (A)","Ohmio (Ω)","Hertz (Hz)"],correcta:0,
+pista:"Es una unidad de energía, no de potencia.",
+explicacion:"La energía consumida suele expresarse en kilowatt-hora (kWh), que equivale a potencia por tiempo."
+},
+{
+titulo:"CARGA EN PARALELO",
+historia:"Dos lámparas están conectadas en paralelo a una misma fuente ideal.",
+pregunta:"¿Qué ocurre con la tensión en cada rama de un circuito paralelo ideal?",
+opciones:["Es la misma tensión de la fuente","Se divide siempre por la mitad","Es cero","Depende del color del conductor"],correcta:0,
+pista:"Cada rama está conectada entre los mismos dos nodos.",
+explicacion:"En un circuito paralelo ideal, cada rama tiene la misma diferencia de potencial que la fuente."
+},
+{
+titulo:"CARGA EN SERIE",
+historia:"Dos componentes se conectan uno a continuación del otro formando un único camino de corriente.",
+pregunta:"En un circuito en serie simple, ¿qué magnitud es igual en todos los componentes?",
+opciones:["La corriente","La tensión","La potencia","La resistencia"],correcta:0,
+pista:"Existe un único camino para el paso de cargas.",
+explicacion:"En una conexión en serie, la misma corriente atraviesa todos los componentes; la tensión se reparte según sus impedancias."
+}
+];
+
+let actual=0;
+let puntos=0;
+let vidas=3;
+let aciertos=0;
+let respondida=false;
+let pistaUsada=false;
+let jugador="";
+let racha=0;
+
+const esquemasIluminacion=[
+ {nombre:"PUNTO DE LUZ SIMPLE",detalle:"Una lámpara comandada por un interruptor.",componentes:[{id:"fuente",nombre:"Fuente 12 V",bornes:["+","−"]},{id:"interruptor",nombre:"Interruptor",bornes:["COM","RET"]},{id:"lampara1",nombre:"Lámpara 1",bornes:["L","N"]}],conexiones:[["fuente.+","interruptor.COM","alimentacion"],["interruptor.RET","lampara1.L","mando"],["lampara1.N","fuente.−","retorno"]]},
+ {nombre:"DOS LÁMPARAS EN PARALELO",detalle:"Un interruptor enciende dos lámparas conectadas en paralelo.",componentes:[{id:"fuente",nombre:"Fuente 12 V",bornes:["+","−"]},{id:"interruptor",nombre:"Interruptor",bornes:["COM","RET"]},{id:"lampara1",nombre:"Lámpara 1",bornes:["L","N"]},{id:"lampara2",nombre:"Lámpara 2",bornes:["L","N"]}],conexiones:[["fuente.+","interruptor.COM","alimentacion"],["interruptor.RET","lampara1.L","mando"],["interruptor.RET","lampara2.L","mando"],["lampara1.N","fuente.−","retorno"],["lampara2.N","fuente.−","retorno"]]},
+ {nombre:"DOS PUNTOS INDEPENDIENTES",detalle:"Dos interruptores controlan cada uno su propia lámpara.",componentes:[{id:"fuente",nombre:"Fuente 12 V",bornes:["+","−"]},{id:"interruptor1",nombre:"Interruptor 1",bornes:["COM","RET"]},{id:"lampara1",nombre:"Lámpara 1",bornes:["L","N"]},{id:"interruptor2",nombre:"Interruptor 2",bornes:["COM","RET"]},{id:"lampara2",nombre:"Lámpara 2",bornes:["L","N"]}],conexiones:[["fuente.+","interruptor1.COM","alimentacion"],["fuente.+","interruptor2.COM","alimentacion"],["interruptor1.RET","lampara1.L","mando"],["interruptor2.RET","lampara2.L","mando"],["lampara1.N","fuente.−","retorno"],["lampara2.N","fuente.−","retorno"]]}
+];
+let esquemaActual=null;
+let cablesRealizados=[];
+let borneSeleccionado=null;
+let arrastreActivo=null;
+let ignorarClickBorne=false;
+let pasoCircuito=0;
+let juegoFinalizado=false;
+
+function sonido(frecuencia,duracion){
+ try{
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.frequency.value=frecuencia;
+  gain.gain.value=0.07;
+  osc.start();
+  gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+duracion);
+  osc.stop(ctx.currentTime+duracion);
+ }catch(e){}
+}
+
+function mezclarMisiones(){
+ // Baraja las preguntas con Fisher-Yates sin modificar el banco original.
+ const copia=[...misiones];
+ for(let i=copia.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copia[i],copia[j]]=[copia[j],copia[i]];
+ }
+ return copia;
+}
+
+let misionesDeEstaPartida=[];
+
+function comenzar(){
+ jugador=document.getElementById("nombreJugador").value.trim();
+ if(!jugador){alert("Ingresá tu nombre para comenzar la operación.");return;}
+ // Se eligen 10 preguntas distintas al azar entre las 30 disponibles.
+ misionesDeEstaPartida=mezclarMisiones().slice(0,10);
+ actual=0;
+ puntos=0;
+ vidas=3;
+ aciertos=0;
+ racha=0;
+ respondida=false;
+ pistaUsada=false;
+ document.getElementById("inicio").style.display="none";
+ document.getElementById("juego").style.display="block";
+ sonido(600,.2);
+ mostrarMision();
+}
+
+function mostrarMision(){
+ const m=misionesDeEstaPartida[actual];
+ respondida=false; pistaUsada=false;
+ document.getElementById("numeroMision").textContent="MISIÓN "+(actual+1)+" DE "+misionesDeEstaPartida.length;
+ document.getElementById("tituloMision").textContent=m.titulo;
+ document.getElementById("historia").textContent=m.historia;
+ document.getElementById("pregunta").textContent=m.pregunta;
+ document.getElementById("puntos").textContent=puntos;
+ document.getElementById("vidas").textContent="❤️".repeat(vidas);
+ document.getElementById("contador").textContent=(actual+1)+"/"+misionesDeEstaPartida.length;
+ document.getElementById("progreso").style.width=(actual/misionesDeEstaPartida.length*100)+"%";
+ document.getElementById("racha").textContent=racha;
+ document.querySelector(".dato.racha-activa")?.classList.remove("racha-activa");
+ document.getElementById("feedback").style.display="none";
+ document.getElementById("feedback").className="";
+ document.getElementById("pista").textContent="";
+ document.getElementById("btnContinuar").style.display="none";
+ document.getElementById("btnPista").style.display="inline-block";
+ document.getElementById("btnPista").disabled=false;
+ let html="";
+ m.opciones.forEach((op,i)=>{html+=`<button class="opcion" onclick="responder(${i})">${String.fromCharCode(65+i)}. ${op}</button>`;});
+ document.getElementById("opciones").innerHTML=html;
+}
+
+function actualizarCiudad(){
+ const porcentaje=Math.round(aciertos/misionesDeEstaPartida.length*100);
+ document.getElementById("porcentajeCiudad").textContent=porcentaje+"%";
+ document.getElementById("energiaCiudad").style.width=porcentaje+"%";
+ const ventanas=document.querySelectorAll("#ventanasMini i");
+ const encendidas=Math.round(porcentaje/10);
+ ventanas.forEach((v,i)=>v.classList.toggle("encendida",i<encendidas));
+}
+function lanzarChispas(){
+ const simbolos=["⚡","✨","✦","💡"];
+ for(let i=0;i<9;i++){
+  const e=document.createElement("span");
+  e.className="chispa";e.textContent=simbolos[i%simbolos.length];
+  e.style.left=(35+Math.random()*30)+"%";e.style.top=(35+Math.random()*25)+"%";
+  e.style.setProperty("--dx",(Math.random()*180-90)+"px");
+  document.body.appendChild(e);setTimeout(()=>e.remove(),900);
+ }
+}
+
+function responder(eleccion){
+ if(respondida || juegoFinalizado)return;
+ respondida=true;
+ const m=misionesDeEstaPartida[actual];
+ const botones=document.querySelectorAll(".opcion");
+ const correcto=eleccion===m.correcta;
+ botones.forEach((b,i)=>{b.disabled=true;if(i===m.correcta)b.classList.add("correcta");if(i===eleccion&&!correcto)b.classList.add("incorrecta");});
+ const fb=document.getElementById("feedback");
+ if(correcto){
+  aciertos++;
+  racha++;
+  const bonusRacha=racha>=5?50:(racha>=3?25:0);
+  const base=pistaUsada?50:100;
+  const ganancia=base+bonusRacha;
+  puntos+=ganancia;
+  fb.className="bien";
+  fb.innerHTML=(racha>=5?"🔥 ¡RACHA IMPARABLE!":racha>=3?"⚡ ¡COMBO DE 3!":"⚡ ¡EXCELENTE!")+"<br>"+m.explicacion+"<br><br>+"+ganancia+" PUNTOS"+(bonusRacha?" (incluye bonus de racha)":"");
+  sonido(850+Math.min(racha,6)*55,.3);
+  lanzarChispas();
+  actualizarCiudad();
+ }else{
+  vidas--;
+  racha=0;
+  fb.className="mal";
+  fb.innerHTML="❌ NO FUE ESA, ¡SEGUIMOS APRENDIENDO!<br>"+m.explicacion+"<br><br>Perdiste una vida. La racha vuelve a cero.";
+  sonido(180,.4);
+ }
+ fb.style.display="block";
+ document.getElementById("puntos").textContent=puntos;
+ document.getElementById("vidas").textContent="❤️".repeat(vidas);
+ document.getElementById("racha").textContent=racha;
+ if(correcto && racha>=2) document.querySelectorAll(".dato")[3].classList.add("racha-activa");
+ document.getElementById("btnPista").style.display="none";
+ document.getElementById("btnContinuar").style.display="inline-block";
+ document.getElementById("btnContinuar").textContent=vidas===0?"VER RESULTADO FINAL ➜":(actual===misionesDeEstaPartida.length-1?"ARMAR CIRCUITO ⚡":"SIGUIENTE MISIÓN ➜");
+}
+
+function mostrarPista(){
+ if(respondida||pistaUsada)return;
+ pistaUsada=true;
+ document.getElementById("pista").textContent="💡 PISTA: "+misionesDeEstaPartida[actual].pista;
+ document.getElementById("btnPista").disabled=true;
+}
+
+function continuar(){
+ if(vidas<=0){finalizar(false);return;}
+ actual++;
+ if(actual>=misionesDeEstaPartida.length){iniciarCircuito();}else{mostrarMision();}
+}
+
+function iniciarCircuito(){
+ document.getElementById("juego").style.display="none";
+ document.getElementById("circuito").style.display="block";
+ esquemaActual=esquemasIluminacion[Math.floor(Math.random()*esquemasIluminacion.length)];
+ cablesRealizados=[]; borneSeleccionado=null; arrastreActivo=null;
+ pasoCircuito=0;
+ document.getElementById("puntosCircuito").textContent=puntos;
+ document.getElementById("vidasCircuito").textContent="❤️".repeat(vidas);
+ document.getElementById("feedbackCircuito").style.display="none";
+ document.getElementById("btnEnergizar").style.display="none";
+ document.getElementById("btnDeshacerCable").style.display="none";
+ document.getElementById("circuitoInfo").textContent="⚡ " + esquemaActual.nombre;
+ document.getElementById("instruccionCable").textContent="📋 " + esquemaActual.detalle + " Conectá todos los bornes indicados; el orden es libre.";
+ dibujarTablero();
+ window.addEventListener("resize",dibujarCables);
+}
+function idBorne(comp,borne){return comp+"."+borne;}
+function dibujarTablero(){
+ const cont=document.getElementById("componentesTablero");
+ cont.innerHTML=esquemaActual.componentes.map(c=>`<div class="componente-electrico"><h4>${c.nombre}</h4><div class="bornes">${c.bornes.map(b=>`<button class="borne" type="button" data-terminal="${idBorne(c.id,b)}" aria-label="Borne ${b} de ${c.nombre}" onpointerdown="iniciarArrastre(event,'${idBorne(c.id,b)}')" onclick="seleccionarBorne('${idBorne(c.id,b)}')">${b}</button>`).join("")}</div></div>`).join("");
+ const zona=document.getElementById("zonaCableado");
+ zona.ondragover=e=>e.preventDefault();
+ zona.querySelectorAll('.borne').forEach(b=>{b.addEventListener('pointerup',e=>{if(arrastreActivo){const origen=arrastreActivo;arrastreActivo=null;if(origen!==b.dataset.terminal){e.preventDefault();conectarBornes(origen,b.dataset.terminal);ignorarClickBorne=true;setTimeout(()=>ignorarClickBorne=false,500);}}})});
+ actualizarTablero();
+ setTimeout(dibujarCables,60);
+}
+function iniciarArrastre(event,id){
+ arrastreActivo=id;
+}
+function seleccionarBorne(id){
+ if(ignorarClickBorne){ignorarClickBorne=false;return;}
+ if(arrastreActivo){arrastreActivo=null;}
+ if(!borneSeleccionado){borneSeleccionado=id;marcarBorneSeleccionado();return;}
+ if(borneSeleccionado===id){borneSeleccionado=null;marcarBorneSeleccionado();return;}
+ conectarBornes(borneSeleccionado,id);borneSeleccionado=null;marcarBorneSeleccionado();
+}
+function marcarBorneSeleccionado(){
+ document.querySelectorAll('.borne').forEach(b=>b.classList.toggle('seleccionado',b.dataset.terminal===borneSeleccionado));
+}
+function mismaConexion(a,b){return (a[0]===b[0]&&a[1]===b[1])||(a[0]===b[1]&&a[1]===b[0]);}
+function conectarBornes(a,b){
+ if(!a||!b||a===b||juegoFinalizado)return;
+ const feedback=document.getElementById("feedbackCircuito");
+ if(cablesRealizados.some(c=>mismaConexion(c,[a,b]))){feedback.style.display="block";feedback.style.background="#78350f";feedback.textContent="Ese cable ya está colocado. Elegí otros dos bornes.";return;}
+ const correcta=esquemaActual.conexiones.find(c=>mismaConexion(c,[a,b]));
+ if(correcta){
+  cablesRealizados.push([a,b,correcta[2]]);puntos+=40;
+  feedback.style.display="block";feedback.style.background="#14532d";feedback.textContent="✅ ¡Cable conectado correctamente! +40 puntos.";
+  sonido(780,.18);actualizarTablero();
+  if(cablesRealizados.length===esquemaActual.conexiones.length){
+   feedback.textContent="⚡ ¡TODAS LAS CONEXIONES ESTÁN LISTAS! Revisá el esquema y probá el circuito.";
+   document.getElementById("btnEnergizar").style.display="inline-block";
+  }
+ }else{
+  vidas=Math.max(0,vidas-1);
+  document.getElementById("vidasCircuito").textContent="❤️".repeat(vidas);
+  feedback.style.display="block";feedback.style.background="#7f1d1d";feedback.textContent="❌ Esa unión no corresponde al esquema. Revisá la función de cada borne. Perdiste una vida.";
+  sonido(180,.3);
+  if(vidas<=0){feedback.textContent="❌ Se agotaron las vidas. La misión terminó.";setTimeout(()=>finalizar(false),900);}
+ }
+ document.getElementById("puntosCircuito").textContent=puntos;
+ document.getElementById("btnDeshacerCable").style.display=cablesRealizados.length?"inline-block":"none";
+}
+function actualizarTablero(){
+ document.getElementById("contadorConexiones").textContent=cablesRealizados.length+"/"+esquemaActual.conexiones.length;
+ const lista=document.getElementById("listaConexiones");
+ lista.innerHTML=esquemaActual.conexiones.map((c,i)=>`<span class="etiqueta-conexion ${cablesRealizados.some(x=>mismaConexion(x,c))?"hecha":""}">${cablesRealizados.some(x=>mismaConexion(x,c))?"✓":"○"} Unión ${i+1}</span>`).join("");
+ document.querySelectorAll('.borne').forEach(b=>b.classList.toggle('conectado',cablesRealizados.some(c=>c[0]===b.dataset.terminal||c[1]===b.dataset.terminal)));
+ dibujarCables();
+}
+function dibujarCables(){
+ const zona=document.getElementById("zonaCableado"),svg=document.getElementById("capaCables");if(!zona||!svg)return;
+ const r=zona.getBoundingClientRect();svg.setAttribute("viewBox",`0 0 ${r.width} ${r.height}`);svg.innerHTML="";
+ cablesRealizados.forEach(c=>{
+  const a=document.querySelector(`[data-terminal="${c[0]}"]`),b=document.querySelector(`[data-terminal="${c[1]}"]`);if(!a||!b)return;
+  const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  const x1=ra.left+ra.width/2-r.left,y1=ra.top+ra.height/2-r.top,x2=rb.left+rb.width/2-r.left,y2=rb.top+rb.height/2-r.top;
+  const ns="http://www.w3.org/2000/svg",line=document.createElementNS(ns,"line");line.setAttribute("x1",x1);line.setAttribute("y1",y1);line.setAttribute("x2",x2);line.setAttribute("y2",y2);line.setAttribute("class","cable-linea "+(c[2]==="retorno"?"cable-retorno":c[2]==="mando"?"cable-control":""));svg.appendChild(line);
+ });
+}
+function deshacerCable(){
+ if(!cablesRealizados.length)return;
+ cablesRealizados.pop();document.getElementById("btnEnergizar").style.display="none";
+ document.getElementById("feedbackCircuito").style.display="none";actualizarTablero();
+ document.getElementById("btnDeshacerCable").style.display=cablesRealizados.length?"inline-block":"none";
+}
+function energizarCircuito(){
+ if(cablesRealizados.length!==esquemaActual.conexiones.length||juegoFinalizado)return;
+ const completo=esquemaActual.conexiones.every(c=>cablesRealizados.some(x=>mismaConexion(x,c)));
+ if(!completo)return;
+ const fb=document.getElementById("feedbackCircuito");fb.style.display="block";fb.style.background="#14532d";fb.textContent="💡 ¡CIRCUITO ENERGIZADO! Las lámparas se encendieron. ¡Misión cumplida!";
+ sonido(1000,.5);setTimeout(()=>finalizar(true),900);
+}
+
+function finalizar(victoria=false){
+ if(juegoFinalizado)return;
+ juegoFinalizado=true;
+ document.getElementById("juego").style.display="none";
+ document.getElementById("circuito").style.display="none";
+ document.getElementById("final").style.display="block";
+ const porcentaje=Math.round(aciertos/misionesDeEstaPartida.length*100);
+ document.getElementById("nombreFinal").textContent=jugador;
+ document.getElementById("puntosFinal").textContent=puntos;
+ document.getElementById("aciertosFinal").textContent=aciertos+"/"+misionesDeEstaPartida.length;
+ document.getElementById("porcentajeFinal").textContent=porcentaje+"%";
+ let rango,titulo,mensaje,icono;
+ if(victoria){
+  rango="HÉROE DE LA ENERGÍA KAU"; titulo="¡CIUDAD RESTAURADA!";
+  mensaje="Completaste las misiones y armaste correctamente el circuito. ¡Excelente trabajo!"; icono="🏆";
+  document.getElementById("imagenVictoria").style.display="block";
+ }else{
+  rango="TÉCNICO EN FORMACIÓN"; titulo="MISIÓN INTERRUMPIDA";
+  mensaje="La energía de la ciudad sigue esperando. Seguí practicando y volvé a intentarlo."; icono="🔧";
+  document.getElementById("imagenVictoria").style.display="none";
+ }
+ document.getElementById("tituloFinal").textContent=titulo;
+ document.getElementById("mensajeFinal").textContent=mensaje;
+ document.getElementById("rango").textContent="RANGO: "+rango;
+ document.getElementById("iconoFinal").textContent=icono;
+ document.getElementById("progreso").style.width="100%";
+ sonido(victoria?950:220,.5);
+}
+
+</script>
+</body>
+</html>
